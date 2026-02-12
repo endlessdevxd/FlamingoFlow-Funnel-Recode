@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Start Getting Consistent Reviews Now</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            background: #000;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+            padding: 0;
+            background: #000;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: #000;
+        }
+
+        .logo-img-wrap {
+            height: 36px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img-wrap img { height: 36px; width: auto; }
+
+        .logo-placeholder {
+            height: 36px; width: 120px;
+            border: 1.5px dashed rgba(255,255,255,0.2);
+            border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; color: rgba(255,255,255,0.3);
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+
+        .header-cta-wrap {
+            opacity: 0; transform: translateX(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .header-cta-wrap.visible { opacity: 1; transform: translateX(0); }
+
+        .btn-header {
+            background: #10b981; color: #fff;
+            padding: 10px 20px; border-radius: 8px;
+            text-decoration: none; font-weight: 600; font-size: 13px;
+            border: none; cursor: pointer; white-space: nowrap;
+            transition: background 0.2s;
+        }
+        .btn-header:hover { background: #059669; }
+
+        /* ===== DARK SECTION ===== */
+        .dark-section {
+            background: #000;
+            padding: 100px 24px 0;
+            display: flex; flex-direction: column;
+            align-items: center; text-align: center;
+        }
+
+        h1 {
+            font-size: 50px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 18px;
+            letter-spacing: -2px;
+            color: #ffffff;
+        }
+
+        .highlight {
+            position: relative; display: inline-block;
+        }
+        .highlight::after {
+            content: ''; position: absolute;
+            bottom: 2px; left: -4px; right: -4px; height: 6px;
+            background: linear-gradient(90deg, #f97316, #fb923c, #fbbf24);
+            z-index: -1; border-radius: 3px; opacity: 0.85;
+        }
+
+        .subheadline {
+            font-size: 18px; color: #d1d5db;
+            margin-bottom: 32px; line-height: 1.5;
+            font-weight: 400; max-width: 400px;
+        }
+
+        /* ===== WATCH VIDEO ===== */
+        .watch-label { margin-bottom: 14px; }
+
+        .watch-text {
+            font-family: 'Caveat', cursive;
+            font-size: 26px; font-weight: 700; color: #fff;
+            position: relative; display: inline-block; padding-bottom: 6px;
+        }
+        .watch-text::after {
+            content: ''; position: absolute;
+            bottom: 0; left: -6px; right: -6px; height: 4px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6'%3E%3Cpath d='M1 4c15-4 30 2 45-1s25 3 40 0 20 2 33-1' stroke='%2310b981' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center;
+            background-size: 100% 100%;
+        }
+        .watch-arrow {
+            display: inline-block; margin-left: 4px;
+            animation: bounce 1.5s ease infinite;
+        }
+        @keyframes bounce {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        /* ===== VIDEO BOX ===== */
+        .video-container {
+            width: 100%; max-width: 520px;
+            border-radius: 14px; overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 36px;
+        }
+        .video-inner {
+            width: 100%; aspect-ratio: 16/9;
+            background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+        .video-inner video { width: 100%; height: 100%; object-fit: cover; }
+        .video-ph { font-size: 24px; font-weight: 700; color: #9ca3af; }
+
+        .play-btn {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            width: 58px; height: 58px;
+            background: rgba(0,0,0,0.7); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid rgba(255,255,255,0.25);
+        }
+        .play-tri {
+            width: 0; height: 0;
+            border-left: 14px solid #fff;
+            border-top: 9px solid transparent;
+            border-bottom: 9px solid transparent;
+            margin-left: 3px;
+        }
+        .sound-pill {
+            position: absolute; bottom: 12px; left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            padding: 7px 16px; border-radius: 20px;
+            font-size: 13px; font-weight: 600;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .sound-pill svg { width: 14px; height: 14px; }
+
+        /* ===== CTA BUTTON ===== */
+        .btn-wrap {
+            position: relative; display: inline-block;
+            margin-bottom: 32px;
+        }
+        .btn-primary {
+            background: #10b981; color: #fff;
+            padding: 18px 48px; border-radius: 50px;
+            text-decoration: none; font-weight: 700; font-size: 17px;
+            border: none; cursor: pointer; display: inline-block;
+            white-space: nowrap; transition: background 0.2s, transform 0.2s;
+            letter-spacing: 0.3px; position: relative; z-index: 2;
+        }
+        .btn-primary:hover { background: #059669; transform: translateY(-2px); }
+
+        /* Golden review stars */
+        .gold-star {
+            position: absolute; pointer-events: none;
+            opacity: 0; z-index: 1;
+            filter: drop-shadow(0 0 2px rgba(251,191,36,0.5));
+        }
+        .gold-star svg { width: 16px; height: 16px; }
+
+        .gold-star:nth-child(1) { top: -6px; left: 8%; animation: sUp 2.5s ease-out 0s infinite; }
+        .gold-star:nth-child(2) { top: 15%; left: -12px; animation: sLeft 2.8s ease-out 0.4s infinite; }
+        .gold-star:nth-child(3) { top: -8px; left: 38%; animation: sUp 2.2s ease-out 0.8s infinite; }
+        .gold-star:nth-child(4) { top: -6px; right: 8%; animation: sUp 2.6s ease-out 1.2s infinite; }
+        .gold-star:nth-child(5) { top: 15%; right: -12px; animation: sRight 2.4s ease-out 0.6s infinite; }
+        .gold-star:nth-child(6) { top: -8px; right: 38%; animation: sUp 2.3s ease-out 1.6s infinite; }
+        .gold-star:nth-child(7) { bottom: -6px; left: 22%; animation: sDown 2.7s ease-out 0.2s infinite; }
+        .gold-star:nth-child(8) { bottom: -6px; right: 22%; animation: sDown 2.5s ease-out 1s infinite; }
+
+        @keyframes sUp {
+            0% { opacity:0; transform: translateY(0) scale(0); }
+            20% { opacity:1; transform: translateY(-8px) scale(1); }
+            100% { opacity:0; transform: translateY(-36px) scale(0.3) rotate(60deg); }
+        }
+        @keyframes sLeft {
+            0% { opacity:0; transform: translate(0,0) scale(0); }
+            20% { opacity:1; transform: translate(-6px,-4px) scale(1); }
+            100% { opacity:0; transform: translate(-28px,-18px) scale(0.3) rotate(-60deg); }
+        }
+        @keyframes sRight {
+            0% { opacity:0; transform: translate(0,0) scale(0); }
+            20% { opacity:1; transform: translate(6px,-4px) scale(1); }
+            100% { opacity:0; transform: translate(28px,-18px) scale(0.3) rotate(60deg); }
+        }
+        @keyframes sDown {
+            0% { opacity:0; transform: translateY(0) scale(0); }
+            20% { opacity:1; transform: translateY(6px) scale(1); }
+            100% { opacity:0; transform: translateY(28px) scale(0.3) rotate(60deg); }
+        }
+
+        /* ===== STEPS ===== */
+        .steps-col {
+            display: inline-flex; flex-direction: column;
+            gap: 14px; align-items: flex-start; margin-bottom: 16px;
+        }
+        .step-item {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 16px; color: #d1d5db; font-weight: 500;
+        }
+        .step-num {
+            width: 32px; height: 32px; min-width: 32px;
+            background: #10b981; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px; font-weight: 800; color: #fff;
+        }
+
+        .guarantee-text {
+            font-size: 13px; color: #6b7280; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            margin-bottom: 40px;
+        }
+
+        /* ===== REEL CAROUSEL ===== */
+        .reel-section {
+            width: 100%; margin-bottom: 48px; overflow: hidden;
+        }
+        .reel-label {
+            font-size: 16px; font-weight: 700; color: #ffffff;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            text-align: center; margin-bottom: 16px;
+        }
+        .reel-track-wrap {
+            width: 100%; overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+        }
+        .reel-track {
+            display: flex; gap: 12px;
+            animation: reelScroll 30s linear infinite;
+            width: max-content;
+        }
+        @keyframes reelScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .reel-card {
+            width: 110px; height: 196px;
+            border-radius: 12px; overflow: hidden; flex-shrink: 0;
+            background: #1a1a1a;
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            position: relative;
+        }
+        .reel-card .reel-avatar {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: linear-gradient(135deg,#374151,#4b5563);
+            margin-bottom: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; color: #9ca3af;
+        }
+        .reel-card .reel-name { font-size: 10px; color: #9ca3af; font-weight: 500; }
+        .reel-card .reel-stars { font-size: 9px; color: #fbbf24; margin-top: 4px; letter-spacing: 1px; }
+        .reel-play-icon {
+            position: absolute; top: 8px; right: 8px;
+            width: 20px; height: 20px;
+            background: rgba(0,0,0,0.5); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .reel-play-icon::after {
+            content: ''; width: 0; height: 0;
+            border-left: 6px solid #fff;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+            margin-left: 1px;
+        }
+
+        /* ===== TRUST BAR ===== */
+        .trust-bar {
+            text-align: center; display: flex;
+            flex-direction: column; align-items: center;
+            padding-bottom: 0;
+        }
+        .rating-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 16px; border-radius: 8px; margin-bottom: 12px;
+        }
+        .stars-row { display: flex; gap: 2px; }
+        .star-icon { color: #fbbf24; font-size: 16px; }
+        .rating-label { font-size: 13px; color: #d1d5db; font-weight: 500; }
+        .trusted-text { font-size: 16px; color: #9ca3af; margin-bottom: 20px; }
+        .trusted-text strong { color: #fff; font-weight: 700; }
+
+        /* Logo carousel */
+        .logo-strip {
+            width: 100%; overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+            margin-bottom: 0;
+        }
+        .logo-track {
+            display: flex; align-items: center; gap: 44px;
+            animation: scroll 20s linear infinite; width: max-content;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .logo-item {
+            color: #4b5563; font-size: 16px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 2px;
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .logo-item img { height: 24px; width: auto; filter: grayscale(100%) brightness(0.4); }
+
+        /* ===== WHITE SECTION - FULL WIDTH NO BORDER ===== */
+        .white-section {
+            background: #ffffff;
+            padding: 48px 24px 72px;
+            display: flex; flex-direction: column; align-items: center;
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            position: relative;
+        }
+
+        .cs-section-title {
+            font-size: 30px;
+            font-weight: 900;
+            color: #111827;
+            letter-spacing: -1px;
+            text-align: center;
+            line-height: 1.2;
+            max-width: 400px;
+            margin-bottom: 8px;
+        }
+
+        .cs-section-title .green-underline {
+            position: relative;
+            display: inline;
+        }
+
+        .cs-section-title .green-underline::after {
+            content: '';
+            position: absolute;
+            bottom: 2px; left: -2px; right: -2px;
+            height: 8px;
+            background: #86efac;
+            z-index: -1;
+            border-radius: 2px;
+        }
+
+        /* Caveat handwritten callout */
+        .cs-callout {
+            align-self: flex-start;
+            margin-left: 24px;
+            margin-bottom: 24px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .cs-callout-text {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            font-weight: 700;
+            color: #6b7280;
+            line-height: 1.2;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 4px;
+            transform: rotate(-3deg);
+        }
+
+        .cs-callout-text::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: -4px; right: -4px;
+            height: 3px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6'%3E%3Cpath d='M1 4c15-4 30 2 45-1s25 3 40 0 20 2 33-1' stroke='%23ec4899' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center;
+            background-size: 100% 100%;
+        }
+
+        /* Curved arrow */
+        .cs-callout-arrow {
+            position: absolute;
+            bottom: -28px;
+            right: -16px;
+            color: #ec4899;
+            font-size: 28px;
+            transform: rotate(30deg);
+            line-height: 1;
+        }
+
+        /* Case Study Cards */
+        .cs-viewport {
+            overflow: hidden; width: 100%; max-width: 600px;
+        }
+        .cs-track {
+            display: flex; transition: transform 0.45s ease; gap: 14px;
+        }
+        .cs-card {
+            min-width: calc(50% - 7px); max-width: calc(50% - 7px);
+            flex-shrink: 0; background: #fff;
+            border: 1px solid #e5e7eb; border-radius: 14px;
+            overflow: hidden; transition: box-shadow 0.3s ease;
+        }
+        .cs-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+        .cs-img {
+            width: 100%; height: 110px;
+            background: #f3f4f6;
+            display: flex; align-items: center; justify-content: center;
+            color: #9ca3af; font-size: 12px; font-weight: 500;
+        }
+        .cs-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        .cs-body { padding: 14px; text-align: center; }
+        .cs-title {
+            font-size: 17px; font-weight: 800; color: #111827;
+            margin-bottom: 6px; line-height: 1.25; letter-spacing: -0.3px;
+        }
+        .cs-desc {
+            font-size: 13px; color: #6b7280; line-height: 1.5;
+            display: -webkit-box; -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .cs-tag {
+            display: inline-block; padding: 8px 18px;
+            background: #10b981; border-radius: 50px;
+            font-size: 15px; color: #fff; font-weight: 800;
+            margin-top: 12px; letter-spacing: 0.3px;
+        }
+
+        /* Nav */
+        .cs-nav {
+            display: flex; justify-content: center;
+            align-items: center; gap: 14px; margin-top: 24px;
+        }
+        .cs-arrow {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: #f3f4f6; border: 1.5px solid #d1d5db;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; -webkit-tap-highlight-color: transparent;
+            transition: background 0.2s;
+        }
+        .cs-arrow:active { background: #e5e7eb; }
+        .cs-arrow.off { opacity: 0.3; pointer-events: none; }
+        .cs-arrow svg {
+            width: 16px; height: 16px; fill: none; stroke: #374151;
+            stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+        }
+        .cs-dots { display: flex; gap: 6px; }
+        .cs-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: #d1d5db; transition: all 0.3s;
+        }
+        .cs-dot.on { background: #10b981; transform: scale(1.3); }
+
+        /* ===== DESKTOP ===== */
+        @media (min-width: 769px) {
+            header { padding: 18px 48px; }
+            .logo-placeholder { width: 140px; height: 40px; }
+            .logo-img-wrap img { height: 40px; }
+            .btn-header { padding: 12px 28px; font-size: 14px; }
+            .dark-section { padding: 130px 48px 0; }
+            h1 { font-size: 80px; letter-spacing: -3px; }
+            .subheadline { font-size: 21px; max-width: 520px; }
+            .btn-primary { padding: 20px 56px; font-size: 18px; }
+            .video-container { max-width: 640px; border-radius: 18px; }
+            .steps-col { flex-direction: row; gap: 32px; }
+            .step-item { font-size: 17px; }
+            .step-num { width: 36px; height: 36px; min-width: 36px; font-size: 16px; border-radius: 10px; }
+            .reel-card { width: 130px; height: 230px; }
+            .cs-section-title { font-size: 40px; max-width: 560px; }
+            .cs-callout-text { font-size: 26px; }
+            .cs-card { min-width: calc(33.333% - 12px); max-width: calc(33.333% - 12px); }
+            .cs-img { height: 180px; }
+            .cs-body { padding: 20px; }
+            .cs-title { font-size: 20px; }
+            .cs-desc { font-size: 14px; }
+            .cs-tag { font-size: 16px; padding: 8px 20px; }
+            .white-section { padding: 48px 48px 80px; margin-left: 0; width: 100%; }
+            .cs-viewport { max-width: 900px; }
+            .cs-callout { margin-left: calc(50% - 450px); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-img-wrap">
+            <!-- REPLACE src WITH YOUR LOGO URL -->
+            <!-- <img src="YOUR_LOGO_URL_HERE" alt="Logo"> -->
+            <div class="logo-placeholder">YOUR LOGO</div>
+        </div>
+        <div class="header-cta-wrap" id="headerCTA">
+            <a href="#" class="btn-header">Start Getting Reviews</a>
+        </div>
+    </header>
+
+    <!-- ===== DARK TOP ===== -->
+    <section class="dark-section">
+
+        <h1>Start Getting Consistent<br>Reviews <span class="highlight">Now</span></h1>
+
+        <p class="subheadline">
+            The simplest way for local businesses to generate real reviews within days
+        </p>
+
+        <div class="watch-label">
+            <span class="watch-text">Watch video <span class="watch-arrow">↓</span></span>
+        </div>
+
+        <div class="video-container">
+            <div class="video-inner">
+                <!-- <video autoplay muted loop playsinline><source src="YOUR_VIDEO.mp4" type="video/mp4"></video> -->
+                <span class="video-ph">20 seconds</span>
+                <div class="play-btn"><div class="play-tri"></div></div>
+                <div class="sound-pill">
+                    <svg fill="currentColor" viewBox="0 0 20 20"><path d="M10 3.75a.75.75 0 00-1.264-.546L4.703 7H3.167a.75.75 0 00-.7.48A6.985 6.985 0 002 10c0 .887.165 1.737.468 2.52.111.29.39.48.7.48h1.535l4.033 3.796A.75.75 0 0010 16.25V3.75zM15.95 5.05a.75.75 0 00-1.06 1.061 5.5 5.5 0 010 7.778.75.75 0 001.06 1.06 7 7 0 000-9.899z"/></svg>
+                    Play with sound
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA with golden review stars -->
+        <div class="btn-wrap">
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <a href="#" class="btn-primary">Start Getting Reviews</a>
+        </div>
+
+        <div class="steps-col">
+            <div class="step-item"><div class="step-num">1</div><span>Enter your contact info</span></div>
+            <div class="step-item"><div class="step-num">2</div><span>Pick your plan</span></div>
+            <div class="step-item"><div class="step-num">3</div><span>Book your 10-min setup call</span></div>
+        </div>
+
+        <p class="guarantee-text">14 Day Money Back Guarantee</p>
+
+        <div class="reel-section">
+            <p class="reel-label">Owners are talking</p>
+            <div class="reel-track-wrap">
+                <div class="reel-track">
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Sarah M.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">James T.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Lisa R.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Mike D.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Karen W.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">David L.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Emma K.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Chris P.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Sarah M.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">James T.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Lisa R.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Mike D.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Karen W.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">David L.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Emma K.</div><div class="reel-stars">★★★★★</div></div>
+                    <div class="reel-card"><div class="reel-play-icon"></div><div class="reel-avatar">👤</div><div class="reel-name">Chris P.</div><div class="reel-stars">★★★★★</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="trust-bar">
+            <div class="rating-badge">
+                <div class="stars-row">
+                    <span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span><span class="star-icon">★</span>
+                </div>
+                <span class="rating-label">on
+                    <svg width="12" height="12" viewBox="0 0 24 24" style="vertical-align:middle;margin-left:2px;">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                </span>
+            </div>
+            <p class="trusted-text">Trusted by <strong>500+</strong> local businesses</p>
+            <div class="logo-strip">
+                <div class="logo-track">
+                    <div class="logo-item">BRAND</div><div class="logo-item">BRAND</div><div class="logo-item">BRAND</div>
+                    <div class="logo-item">BRAND</div><div class="logo-item">BRAND</div><div class="logo-item">BRAND</div>
+                    <div class="logo-item">BRAND</div><div class="logo-item">BRAND</div><div class="logo-item">BRAND</div>
+                    <div class="logo-item">BRAND</div><div class="logo-item">BRAND</div><div class="logo-item">BRAND</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHITE SECTION - clean break ===== -->
+    <section class="white-section">
+
+        <h2 class="cs-section-title">Join Over 500 Local Businesses <span class="green-underline">JUST LIKE YOURS</span></h2>
+
+        <!-- Handwritten callout with arrow -->
+        <div class="cs-callout">
+            <span class="cs-callout-text">See where you can be<br>when you start</span>
+            <span class="cs-callout-arrow">↘</span>
+        </div>
+
+        <div class="cs-viewport">
+            <div class="cs-track" id="csTrack">
+                <div class="cs-card">
+                    <div class="cs-img"><span>Add Image</span></div>
+                    <div class="cs-body">
+                        <h3 class="cs-title">Case Study Title Here</h3>
+                        <p class="cs-desc">Brief description of the case study results and key achievement.</p>
+                        <span class="cs-tag">+150% Reviews</span>
+                    </div>
+                </div>
+                <div class="cs-card">
+                    <div class="cs-img"><span>Add Image</span></div>
+                    <div class="cs-body">
+                        <h3 class="cs-title">Another Success Story</h3>
+                        <p class="cs-desc">Real results from real businesses using the review service.</p>
+                        <span class="cs-tag">+200 Reviews in 30 Days</span>
+                    </div>
+                </div>
+                <div class="cs-card">
+                    <div class="cs-img"><span>Add Image</span></div>
+                    <div class="cs-body">
+                        <h3 class="cs-title">Third Case Study</h3>
+                        <p class="cs-desc">Local businesses transformed their online presence.</p>
+                        <span class="cs-tag">5-Star Rating</span>
+                    </div>
+                </div>
+                <div class="cs-card">
+                    <div class="cs-img"><span>Add Image</span></div>
+                    <div class="cs-body">
+                        <h3 class="cs-title">Fourth Case Study</h3>
+                        <p class="cs-desc">Powerful review generation results that speak for themselves.</p>
+                        <span class="cs-tag">+300% Growth</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cs-nav">
+            <div class="cs-arrow off" id="prevArr" onclick="slide(-1)">
+                <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </div>
+            <div class="cs-dots" id="csDots">
+                <div class="cs-dot on"></div><div class="cs-dot"></div>
+            </div>
+            <div class="cs-arrow" id="nextArr" onclick="slide(1)">
+                <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let scrolled = false;
+        window.addEventListener('scroll', () => {
+            if (!scrolled && window.scrollY > 80) {
+                document.getElementById('headerCTA').classList.add('visible');
+                scrolled = true;
+            }
+        });
+
+        let pos = 0;
+        const track = document.getElementById('csTrack');
+        const prev = document.getElementById('prevArr');
+        const next = document.getElementById('nextArr');
+        const dots = document.querySelectorAll('.cs-dot');
+
+        function slide(dir) {
+            const cards = track.querySelectorAll('.cs-card');
+            const gap = 14;
+            const cw = cards[0].offsetWidth + gap;
+            const vw = track.parentElement.offsetWidth;
+            const vis = Math.floor(vw / cw);
+            const max = Math.max(0, cards.length - vis);
+            pos += dir * vis;
+            pos = Math.max(0, Math.min(pos, max));
+            track.style.transform = `translateX(-${pos * cw}px)`;
+            prev.classList.toggle('off', pos === 0);
+            next.classList.toggle('off', pos >= max);
+            dots.forEach((d, i) => d.classList.toggle('on', i === (pos === 0 ? 0 : 1)));
+        }
+
+        let sx = 0;
+        const vp = document.querySelector('.cs-viewport');
+        vp.addEventListener('touchstart', e => { sx = e.changedTouches[0].screenX; }, { passive: true });
+        vp.addEventListener('touchend', e => {
+            const d = sx - e.changedTouches[0].screenX;
+            if (Math.abs(d) > 50) slide(d > 0 ? 1 : -1);
+        }, { passive: true });
+    </script>
+</body>
+</html>
