@@ -477,6 +477,414 @@
         }
         .cs-dot.on { background: #10b981; transform: scale(1.3); }
 
+        /* ===== VALUE PROP SECTION ===== */
+        .value-section {
+            background: #000;
+            padding: 80px 24px 72px;
+            display: flex; flex-direction: column;
+            align-items: center; text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .value-section::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.06) 50%, transparent 100%);
+        }
+        .value-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.2);
+            padding: 8px 18px; border-radius: 50px;
+            margin-bottom: 28px;
+            font-size: 13px; font-weight: 700; color: #f87171;
+            text-transform: uppercase; letter-spacing: 1.2px;
+        }
+        .value-badge-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: #ef4444;
+            animation: badgePulse 2s ease infinite;
+        }
+        @keyframes badgePulse {
+            0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(239,68,68,0); }
+        }
+        .value-title {
+            font-size: 38px; font-weight: 900;
+            line-height: 1.1; letter-spacing: -1.5px;
+            color: #fff; margin-bottom: 10px;
+            max-width: 600px;
+        }
+        .value-title .strike-word {
+            position: relative; display: inline-block; color: #6b7280;
+        }
+        .value-title .strike-word::after {
+            content: ''; position: absolute;
+            top: 52%; left: -4px; right: -4px; height: 3px;
+            background: #ef4444; border-radius: 2px;
+        }
+        .value-subtitle {
+            font-size: 17px; color: #9ca3af;
+            max-width: 540px; line-height: 1.6;
+            margin-bottom: 48px; font-weight: 400;
+        }
+        .value-subtitle strong { color: #d1d5db; font-weight: 600; }
+
+        /* Flow diagram */
+        .flow-diagram {
+            display: flex; flex-direction: column;
+            align-items: center; gap: 0;
+            margin-bottom: 44px; width: 100%; max-width: 420px;
+        }
+        .flow-step {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px; padding: 20px 28px;
+            width: 100%; text-align: center;
+            position: relative;
+            transition: border-color 0.3s, background 0.3s;
+        }
+        .flow-step:hover {
+            border-color: rgba(16,185,129,0.3);
+            background: rgba(16,185,129,0.04);
+        }
+        .flow-step-icon {
+            font-size: 28px; margin-bottom: 8px;
+            display: block;
+        }
+        .flow-step-text {
+            font-size: 16px; font-weight: 700; color: #fff;
+            line-height: 1.3;
+        }
+        .flow-step-text span {
+            display: block; font-size: 13px; font-weight: 400;
+            color: #6b7280; margin-top: 4px;
+        }
+        .flow-arrow {
+            display: flex; align-items: center; justify-content: center;
+            height: 40px; color: #10b981; font-size: 20px;
+            position: relative;
+        }
+        .flow-arrow::before {
+            content: '';
+            width: 2px; height: 100%;
+            background: linear-gradient(180deg, rgba(16,185,129,0.3), rgba(16,185,129,0.6));
+            position: absolute; top: 0; left: 50%;
+            transform: translateX(-50%);
+        }
+        .flow-arrow svg {
+            width: 20px; height: 20px; fill: none;
+            stroke: #10b981; stroke-width: 2.5;
+            stroke-linecap: round; stroke-linejoin: round;
+            background: #000; position: relative; z-index: 1;
+            padding: 2px;
+        }
+
+        /* Final flow step glow */
+        .flow-step.flow-final {
+            border-color: rgba(16,185,129,0.3);
+            background: rgba(16,185,129,0.06);
+            box-shadow: 0 0 40px rgba(16,185,129,0.08);
+        }
+        .flow-step.flow-final .flow-step-text { color: #10b981; }
+
+        /* ===== HOW IT WORKS SECTION ===== */
+        .how-section {
+            background: #000;
+            padding: 0 24px 80px;
+            display: flex; flex-direction: column;
+            align-items: center; text-align: center;
+        }
+        .how-eyebrow {
+            font-family: 'Caveat', cursive;
+            font-size: 32px; font-weight: 700;
+            color: #fff; margin-bottom: 4px;
+        }
+        .how-sub {
+            font-size: 18px; color: #9ca3af;
+            margin-bottom: 44px; line-height: 1.5;
+            max-width: 400px;
+        }
+        .how-grid {
+            display: flex; flex-direction: column;
+            gap: 20px; width: 100%; max-width: 480px;
+            margin-bottom: 12px;
+        }
+        .how-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px; padding: 28px 24px;
+            text-align: left; position: relative;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .how-card:hover {
+            border-color: rgba(16,185,129,0.25);
+            transform: translateY(-2px);
+        }
+        .how-card-num {
+            position: absolute; top: 20px; right: 20px;
+            width: 32px; height: 32px; border-radius: 8px;
+            background: rgba(16,185,129,0.1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 800; color: #10b981;
+        }
+        .how-card-title {
+            font-size: 17px; font-weight: 700; color: #fff;
+            margin-bottom: 8px; line-height: 1.3; padding-right: 44px;
+        }
+        .how-card-desc {
+            font-size: 14px; color: #9ca3af; line-height: 1.6;
+        }
+        .how-card-insight {
+            margin-top: 12px; padding: 12px 16px;
+            background: rgba(251,191,36,0.06);
+            border: 1px solid rgba(251,191,36,0.12);
+            border-radius: 10px;
+            font-size: 13px; color: #fbbf24;
+            font-style: italic; line-height: 1.5;
+        }
+
+        /* ===== PRICING SECTION ===== */
+        .pricing-section {
+            background: #fff;
+            padding: 72px 24px 80px;
+            display: flex; flex-direction: column; align-items: center;
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            position: relative;
+        }
+        .pricing-eyebrow {
+            font-size: 13px; font-weight: 700; color: #10b981;
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .pricing-title {
+            font-size: 36px; font-weight: 900;
+            color: #111827; letter-spacing: -1.5px;
+            text-align: center; margin-bottom: 8px; line-height: 1.1;
+        }
+        .pricing-subtitle {
+            font-size: 16px; color: #6b7280;
+            text-align: center; margin-bottom: 44px;
+        }
+        .pricing-grid {
+            display: flex; flex-direction: column;
+            gap: 20px; width: 100%; max-width: 980px;
+            align-items: center;
+        }
+        .price-card {
+            background: #fff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 18px; padding: 36px 28px 32px;
+            width: 100%; max-width: 380px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .price-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+        .price-card.popular {
+            border-color: #10b981;
+            box-shadow: 0 0 0 1px #10b981, 0 8px 32px rgba(16,185,129,0.12);
+        }
+        .popular-tag {
+            position: absolute; top: -13px; left: 50%;
+            transform: translateX(-50%);
+            background: #10b981; color: #fff;
+            padding: 5px 18px; border-radius: 50px;
+            font-size: 12px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .price-card-name {
+            font-size: 20px; font-weight: 800; color: #111827;
+            margin-bottom: 8px;
+        }
+        .price-card-price {
+            display: flex; align-items: baseline; gap: 4px;
+            margin-bottom: 6px;
+        }
+        .price-amount {
+            font-size: 44px; font-weight: 900; color: #111827;
+            letter-spacing: -2px; line-height: 1;
+        }
+        .price-currency {
+            font-size: 18px; font-weight: 700; color: #6b7280;
+        }
+        .price-period {
+            font-size: 15px; font-weight: 500; color: #9ca3af;
+        }
+        .price-reach {
+            font-size: 15px; font-weight: 700; color: #111827;
+            margin-bottom: 8px;
+        }
+        .price-best-for {
+            font-size: 13px; color: #9ca3af; line-height: 1.5;
+            margin-bottom: 24px;
+        }
+        .price-btn {
+            display: block; width: 100%; padding: 16px;
+            background: #10b981; color: #fff;
+            border: none; border-radius: 12px;
+            font-size: 16px; font-weight: 700;
+            cursor: pointer; text-align: center;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+            margin-bottom: 24px;
+        }
+        .price-btn:hover {
+            background: #059669; transform: translateY(-1px);
+        }
+        .price-btn-outline {
+            background: #fff; color: #111827;
+            border: 2px solid #e5e7eb;
+        }
+        .price-btn-outline:hover {
+            background: #f9fafb; border-color: #d1d5db;
+        }
+        .price-features {
+            list-style: none; padding: 0; margin: 0;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .price-features li {
+            display: flex; align-items: flex-start; gap: 10px;
+            font-size: 14px; color: #374151; line-height: 1.4;
+        }
+        .price-check {
+            width: 20px; height: 20px; min-width: 20px;
+            background: rgba(16,185,129,0.1);
+            border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+            margin-top: 1px;
+        }
+        .price-check svg {
+            width: 12px; height: 12px; fill: none;
+            stroke: #10b981; stroke-width: 3;
+            stroke-linecap: round; stroke-linejoin: round;
+        }
+
+        /* Custom pricing */
+        .price-custom {
+            font-size: 44px; font-weight: 900; color: #111827;
+            letter-spacing: -2px; line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq-section {
+            background: #000;
+            padding: 72px 24px 80px;
+            display: flex; flex-direction: column;
+            align-items: center;
+        }
+        .faq-title {
+            font-size: 36px; font-weight: 900; color: #fff;
+            letter-spacing: -1.5px; text-align: center;
+            margin-bottom: 8px;
+        }
+        .faq-subtitle {
+            font-size: 16px; color: #6b7280;
+            text-align: center; margin-bottom: 40px;
+        }
+        .faq-list {
+            width: 100%; max-width: 620px;
+            display: flex; flex-direction: column; gap: 0;
+        }
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .faq-item:first-child {
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .faq-question {
+            width: 100%; padding: 22px 0;
+            background: none; border: none;
+            display: flex; justify-content: space-between;
+            align-items: center; gap: 16px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .faq-question-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px; font-weight: 600; color: #fff;
+            text-align: left; line-height: 1.4;
+        }
+        .faq-icon {
+            width: 28px; height: 28px; min-width: 28px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .faq-icon svg {
+            width: 14px; height: 14px; fill: none;
+            stroke: #9ca3af; stroke-width: 2.5;
+            stroke-linecap: round;
+            transition: stroke 0.3s;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            background: rgba(16,185,129,0.15);
+        }
+        .faq-item.open .faq-icon svg { stroke: #10b981; }
+        .faq-answer {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+        }
+        .faq-item.open .faq-answer { max-height: 200px; }
+        .faq-answer-inner {
+            padding: 0 0 22px;
+            font-size: 15px; color: #9ca3af; line-height: 1.7;
+        }
+        .faq-answer-inner strong { color: #d1d5db; font-weight: 600; }
+        .faq-guarantee-callout {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(16,185,129,0.08);
+            border: 1px solid rgba(16,185,129,0.15);
+            padding: 4px 12px; border-radius: 6px;
+            font-size: 13px; font-weight: 600; color: #10b981;
+            margin-top: 4px;
+        }
+
+        /* ===== FINAL CTA SECTION ===== */
+        .final-cta-section {
+            background: #000;
+            padding: 0 24px 80px;
+            display: flex; flex-direction: column;
+            align-items: center; text-align: center;
+        }
+        .final-cta-section::before {
+            content: '';
+            width: 80px; height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 64px;
+        }
+        .final-cta-title {
+            font-size: 32px; font-weight: 900;
+            color: #fff; letter-spacing: -1px;
+            margin-bottom: 12px; line-height: 1.1;
+        }
+        .final-cta-sub {
+            font-size: 16px; color: #6b7280;
+            margin-bottom: 32px; max-width: 360px;
+        }
+        .final-trust-row {
+            display: flex; align-items: center;
+            gap: 16px; margin-top: 20px; flex-wrap: wrap;
+            justify-content: center;
+        }
+        .final-trust-item {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 13px; color: #6b7280; font-weight: 500;
+        }
+        .final-trust-item svg {
+            width: 16px; height: 16px; fill: none;
+            stroke: #10b981; stroke-width: 2.5;
+            stroke-linecap: round; stroke-linejoin: round;
+        }
+
         /* ===== DESKTOP ===== */
         @media (min-width: 769px) {
             header { padding: 18px 48px; }
@@ -503,6 +911,56 @@
             .white-section { padding: 48px 48px 80px; margin-left: 0; width: 100%; }
             .cs-viewport { max-width: 900px; }
             .cs-callout { margin-left: calc(50% - 450px); }
+
+            /* Value section desktop */
+            .value-section { padding: 100px 48px 88px; }
+            .value-title { font-size: 52px; letter-spacing: -2px; }
+            .value-subtitle { font-size: 19px; }
+            .flow-diagram {
+                flex-direction: row; gap: 0;
+                max-width: 840px;
+            }
+            .flow-step { min-width: 0; flex: 1; }
+            .flow-arrow {
+                width: 48px; min-width: 48px; height: auto;
+                flex-direction: row;
+            }
+            .flow-arrow::before {
+                width: 100%; height: 2px;
+                top: 50%; left: 0;
+                transform: translateY(-50%);
+            }
+            .flow-arrow svg { transform: rotate(-90deg); }
+
+            /* How section desktop */
+            .how-section { padding: 0 48px 100px; }
+            .how-grid {
+                flex-direction: row; gap: 20px;
+                max-width: 900px;
+            }
+            .how-card { flex: 1; }
+            .how-eyebrow { font-size: 38px; }
+
+            /* Pricing desktop */
+            .pricing-section { padding: 88px 48px 100px; margin-left: 0; width: 100%; }
+            .pricing-title { font-size: 44px; }
+            .pricing-grid {
+                flex-direction: row; align-items: stretch;
+                gap: 24px;
+            }
+            .price-card { max-width: none; flex: 1; }
+            .price-card.popular { transform: scale(1.04); z-index: 2; }
+            .price-card.popular:hover { transform: scale(1.04) translateY(-4px); }
+
+            /* FAQ desktop */
+            .faq-section { padding: 88px 48px 100px; }
+            .faq-title { font-size: 44px; }
+            .faq-question-text { font-size: 17px; }
+            .faq-answer-inner { font-size: 16px; }
+
+            /* Final CTA desktop */
+            .final-cta-title { font-size: 44px; }
+            .final-cta-sub { font-size: 18px; }
         }
     </style>
 </head>
@@ -676,7 +1134,306 @@
         </div>
     </section>
 
+    <!-- ===== STOP BEING INVISIBLE - VALUE PROP ===== -->
+    <section class="value-section">
+        <div class="value-badge">
+            <span class="value-badge-dot"></span>
+            Wake-up call
+        </div>
+
+        <h2 class="value-title">
+            Stop being <span class="strike-word">invisible</span>.<br>
+            Stop <span class="strike-word">overpaying</span> for ads.
+        </h2>
+        <p class="value-subtitle">
+            This is the <strong>fastest, easiest way</strong> to get customer reviews, rank in the map pack, and dominate your local search.
+        </p>
+
+        <div class="flow-diagram">
+            <div class="flow-step">
+                <span class="flow-step-icon">&#9733;</span>
+                <div class="flow-step-text">
+                    Get a consistent flow of new Google reviews
+                </div>
+            </div>
+            <div class="flow-arrow">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="flow-step">
+                <span class="flow-step-icon">&#9650;</span>
+                <div class="flow-step-text">
+                    Move higher on Google Maps
+                    <span>More stars = more trust = higher ranking</span>
+                </div>
+            </div>
+            <div class="flow-arrow">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="flow-step">
+                <span class="flow-step-icon">&#128269;</span>
+                <div class="flow-step-text">
+                    Show up in more nearby searches
+                    <span>Be the first business people see</span>
+                </div>
+            </div>
+            <div class="flow-arrow">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="flow-step flow-final">
+                <span class="flow-step-icon">&#128176;</span>
+                <div class="flow-step-text">
+                    Get more clicks, calls, and sales
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-wrap">
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <a href="#" class="btn-primary">Start Getting Reviews</a>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-section">
+        <p class="how-eyebrow">Try it.</p>
+        <p class="how-sub">It's easy, simple, and effective.</p>
+
+        <div class="how-grid">
+            <div class="how-card">
+                <div class="how-card-num">1</div>
+                <h3 class="how-card-title">We send personalized review requests</h3>
+                <p class="how-card-desc">
+                    Automated requests with your photo go out to past and new customers in controlled daily batches.
+                </p>
+                <div class="how-card-insight">
+                    Most businesses are sitting on hundreds of happy customers who never left a review.
+                </div>
+            </div>
+            <div class="how-card">
+                <div class="how-card-num">2</div>
+                <h3 class="how-card-title">Customers leave a review in seconds</h3>
+                <p class="how-card-desc">
+                    They receive a simple link, tap it, and leave a review. No app downloads, no sign-ups, no friction.
+                </p>
+            </div>
+            <div class="how-card">
+                <div class="how-card-num">3</div>
+                <h3 class="how-card-title">New reviews come in every week</h3>
+                <p class="how-card-desc">
+                    A consistent stream of fresh reviews builds your reputation and pushes you higher on Google automatically.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="pricing-section" id="pricing">
+        <p class="pricing-eyebrow">Pricing</p>
+        <h2 class="pricing-title">Choose Based on Your<br>Customer Volume</h2>
+        <p class="pricing-subtitle">No contracts. Cancel anytime. 14-day money-back guarantee.</p>
+
+        <div class="pricing-grid">
+            <!-- Plan 1: Starter -->
+            <div class="price-card">
+                <h3 class="price-card-name">Starter</h3>
+                <div class="price-card-price">
+                    <span class="price-amount">130</span>
+                    <span class="price-currency">CAD</span>
+                    <span class="price-period">/ month</span>
+                </div>
+                <p class="price-reach">Reach up to 60 customers per month</p>
+                <p class="price-best-for">Best for businesses with a smaller past customer base or lower monthly volume</p>
+                <a href="#" class="price-btn">Get Reviews Now</a>
+                <ul class="price-features">
+                    <li>
+                        <span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        Automated follow-ups included
+                    </li>
+                    <li>
+                        <span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        Customize your message anytime
+                    </li>
+                    <li>
+                        <span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        1:1 Support
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Plan 2: Growth (Most Popular) -->
+            <div class="price-card popular">
+                <span class="popular-tag">Most Popular</span>
+                <h3 class="price-card-name">Growth</h3>
+                <div class="price-card-price">
+                    <span class="price-amount">250</span>
+                    <span class="price-currency">CAD</span>
+                    <span class="price-period">/ month</span>
+                </div>
+                <p class="price-reach">Reach up to 400 customers per month</p>
+                <p class="price-best-for">Best for businesses with a larger past customer base or higher monthly volume</p>
+                <a href="#" class="price-btn">Get Reviews Now</a>
+                <ul class="price-features">
+                    <li>
+                        <span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        Automated follow-ups included
+                    </li>
+                    <li>
+                        <span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        Customize your message anytime
+                    </li>
+                    <li>
+                        <span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        1:1 Support
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Plan 3: Multi Location -->
+            <div class="price-card">
+                <h3 class="price-card-name">Multi Location / High Volume</h3>
+                <div class="price-custom">Custom</div>
+                <p class="price-period" style="margin-bottom:6px;">Tailored to your needs</p>
+                <p class="price-reach">Designed for multi-location businesses or high monthly volume</p>
+                <p class="price-best-for">We'll build a plan that matches your scale and goals</p>
+                <a href="#" class="price-btn price-btn-outline">Book Strategy Call</a>
+                <ul class="price-features">
+                    <li>
+                        <span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        Automated follow-ups included
+                    </li>
+                    <li>
+                        <span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        Customize your message anytime
+                    </li>
+                    <li>
+                        <span class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        1:1 Support
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq-section">
+        <h2 class="faq-title">Got questions?</h2>
+        <p class="faq-subtitle">Everything you need to know before getting started.</p>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span class="faq-question-text">What kind of results can I expect?</span>
+                    <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Most businesses see <strong>15-25% of past customers</strong> leave a review. New customers typically convert at a much higher rate of <strong>60-70%</strong>. The more customers you reach, the faster your reviews grow.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span class="faq-question-text">How fast will I see reviews?</span>
+                    <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Most businesses see reviews <strong>within the first few days</strong>. Once the system is running, new reviews flow in consistently week after week.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span class="faq-question-text">Do I need any special software?</span>
+                    <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <strong>None.</strong> Setup takes about 10 minutes on a quick call with our team. We handle everything on the backend so you can focus on running your business.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span class="faq-question-text">What about negative reviews?</span>
+                    <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Our system helps more of your <strong>happy customers</strong> leave reviews. More positive reviews naturally reduce the impact of any single negative review, pushing your overall rating higher.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span class="faq-question-text">Can I cancel anytime?</span>
+                    <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <strong>Yes.</strong> Month-to-month. No contracts. No hidden fees.
+                        <br>
+                        <span class="faq-guarantee-callout">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            14-day money-back guarantee
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span class="faq-question-text">Do I get direct support?</span>
+                    <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <strong>Yes.</strong> You'll have a <strong>dedicated contact number</strong> for support. No ticket systems, no waiting days for a reply. Real people, real help.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="final-cta-section">
+        <h2 class="final-cta-title">Ready to stop being<br>invisible online?</h2>
+        <p class="final-cta-sub">Join 500+ local businesses already getting consistent reviews and ranking higher on Google.</p>
+        <div class="btn-wrap">
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <span class="gold-star"><svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            <a href="#" class="btn-primary">Start Getting Reviews</a>
+        </div>
+        <div class="final-trust-row">
+            <div class="final-trust-item">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                14-day guarantee
+            </div>
+            <div class="final-trust-item">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                No contracts
+            </div>
+            <div class="final-trust-item">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Direct support
+            </div>
+        </div>
+    </section>
+
     <script>
+        /* Header CTA on scroll */
         let scrolled = false;
         window.addEventListener('scroll', () => {
             if (!scrolled && window.scrollY > 80) {
@@ -685,6 +1442,7 @@
             }
         });
 
+        /* Case study carousel */
         let pos = 0;
         const track = document.getElementById('csTrack');
         const prev = document.getElementById('prevArr');
@@ -713,6 +1471,14 @@
             const d = sx - e.changedTouches[0].screenX;
             if (Math.abs(d) > 50) slide(d > 0 ? 1 : -1);
         }, { passive: true });
+
+        /* FAQ accordion */
+        function toggleFaq(btn) {
+            const item = btn.parentElement;
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        }
     </script>
 </body>
 </html>
